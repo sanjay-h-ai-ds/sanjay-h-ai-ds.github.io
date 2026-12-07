@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio of Sanjay H — Full Stack Java Developer & AI/Data Science Graduate specializing in Spring, REST APIs, Hibernate ORM, Python, and Computer Vision.">
+    <title>Sanjay H | Full Stack Java &amp; AI/Data Science Developer</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        navy: {
+                            900: '#0F172A',
+                            800: '#1E293B',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Subtle enterprise dot grid and print styling */
+        .hero-pattern {
+            background-color: #F8FAFC;
+            background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94A3B8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748B;
+        }
+        @media print {
+            .no-print { display: none !important; }
+            body { background: #FFFFFF !important; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-blue-700 selection:text-white">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="no-print fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-3">
+            <span class="w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-check text-xs"></i>
+            </span>
+            <div>
+                <p id="toast-title" class="text-sm font-semibold">Copied</p>
+                <p id="toast-msg" class="text-xs text-slate-300">Ready to paste.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="no-print sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand Monogram -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <span class="w-9 h-9 rounded-lg bg-slate-900 text-white font-mono font-bold text-sm flex items-center justify-center group-hover:bg-blue-700 transition-colors">
+                        SH
+                    </span>
+                    <div>
+                        <span class="font-bold text-slate-900 tracking-tight text-base block leading-none">SANJAY H</span>
+                        <span class="font-mono text-[11px] text-slate-500 block mt-0.5">Java &amp; AI Engineer</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+                    <a href="#summary" class="hover:text-blue-700 transition-colors">Overview</a>
+                    <a href="#skills" class="hover:text-blue-700 transition-colors">Technical Stack</a>
+                    <a href="#projects" class="hover:text-blue-700 transition-colors">Projects</a>
+                    <a href="#certifications" class="hover:text-blue-700 transition-colors">Certifications</a>
+                    <a href="#education" class="hover:text-blue-700 transition-colors">Education</a>
+                    <a href="#contact" class="px-4 py-2 rounded-lg bg-blue-700 hover:bg-blue-800 text-white font-semibold shadow-sm transition-colors">
+                        Hire / Contact
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Toggle -->
+                <button id="mobile-menu-btn" aria-label="Open Navigation Menu" class="md:hidden p-2.5 rounded-lg text-slate-700 hover:bg-slate-100">
+                    <i class="fa-solid fa-bars text-lg" id="mobile-menu-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-1.5 shadow-lg">
+            <a href="#summary" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-blue-700">Overview</a>
+            <a href="#skills" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-blue-700">Technical Stack</a>
+            <a href="#projects" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-blue-700">Projects</a>
+            <a href="#certifications" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-blue-700">Certifications</a>
+            <a href="#education" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-blue-700">Education</a>
+            <a href="#contact" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-semibold text-white bg-blue-700 mt-2 text-center">Contact Sanjay</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero & Executive Summary Section -->
+        <section id="summary" class="hero-pattern border-b border-slate-200 py-14 sm:py-20">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-10 lg:p-12">
+                    <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8">
+                        <!-- Left Column: Identity & Value Proposition -->
+                        <div class="max-w-3xl">
+                            <!-- Recruiter Status Pill -->
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold mb-5">
+                                <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
+                                Open to Full Stack Java &amp; Software Engineering Roles
+                            </div>
+
+                            <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
+                                Sanjay H
+                            </h1>
+                            <p class="text-lg sm:text-xl font-semibold text-blue-700 mt-2">
+                                Full Stack Java Developer <span class="text-slate-300 mx-1.5">|</span> AI &amp; Data Science Graduate
+                            </p>
+
+                            <p class="text-slate-600 text-base leading-relaxed mt-5">
+                                Engineering graduate in <strong class="text-slate-900 font-semibold">Artificial Intelligence &amp; Data Science</strong> (Tagore Engineering College, May 2026) with a dual focus on <strong class="text-slate-900 font-semibold">enterprise Java backend development</strong> (Spring Framework, RESTful APIs, Advanced Hibernate ORM, MySQL) and <strong class="text-slate-900 font-semibold">real-time Computer Vision &amp; Deep Learning</strong> (Python, OpenCV, CNN). Experienced in translating complex algorithmic and database requirements into clean, modular, production-ready applications.
+                            </p>
+
+                            <!-- Primary Recruiter Action Bar -->
+                            <div class="no-print flex flex-wrap items-center gap-3 mt-7">
+                                <a href="#projects" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold shadow-sm transition-all flex items-center gap-2">
+                                    <i class="fa-solid fa-layer-group text-xs"></i>
+                                    Explore Engineering Projects
+                                </a>
+                                <button id="open-resume-modal" class="px-5 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold shadow-sm transition-all flex items-center gap-2">
+                                    <i class="fa-regular fa-file-lines"></i>
+                                    Quick Resume View
+                                </button>
+                                <button id="hero-copy-email" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-sm font-medium transition-all flex items-center gap-2">
+                                    <i class="fa-regular fa-copy text-slate-600"></i>
+                                    Copy Email
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Direct Recruiter Contact Card -->
+                        <div class="lg:w-80 shrink-0 bg-slate-50 rounded-xl border border-slate-200 p-5 space-y-3.5">
+                            <h2 class="text-xs font-mono uppercase tracking-wider font-bold text-slate-500 border-b border-slate-200 pb-2">
+                                Direct Contact &amp; Profiles
+                            </h2>
+
+                            <div class="flex items-start gap-3 text-sm">
+                                <i class="fa-solid fa-location-dot text-blue-700 mt-1 w-4 text-center"></i>
+                                <div>
+                                    <span class="text-xs text-slate-500 block">Location</span>
+                                    <span class="font-medium text-slate-900">Kanchipuram / Chennai, Tamil Nadu</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3 text-sm">
+                                <i class="fa-regular fa-envelope text-blue-700 mt-1 w-4 text-center"></i>
+                                <div class="min-w-0">
+                                    <span class="text-xs text-slate-500 block">Email</span>
+                                    <a href="mailto:sanjay.santhosh2k05@gmail.com" class="font-medium text-slate-900 hover:text-blue-700 break-all">
+                                        sanjay.santhosh2k05@gmail.com
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3 text-sm">
+                                <i class="fa-solid fa-phone text-emerald-700 mt-1 w-4 text-center"></i>
+                                <div>
+                                    <span class="text-xs text-slate-500 block">Phone</span>
+                                    <a href="tel:+919500196661" class="font-medium text-slate-900 hover:text-blue-700">
+                                        +91 9500196661
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="pt-2 border-t border-slate-200 grid grid-cols-2 gap-2.5">
+                                <a href="https://github.com/sanjay-h-ai-ds" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg bg-white hover:bg-slate-900 text-slate-800 hover:text-white border border-slate-300 text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors">
+                                    <i class="fa-brands fa-github text-sm"></i>
+                                    GitHub
+                                </a>
+                                <a href="https://www.linkedin.com/in/sanjay-h-0b27a327a" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg bg-white hover:bg-blue-700 text-slate-800 hover:text-white border border-slate-300 text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors">
+                                    <i class="fa-brands fa-linkedin text-sm"></i>
+                                    LinkedIn
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Key Highlights Bar -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 pt-6 border-t border-slate-200">
+                        <div>
+                            <span class="text-xs font-mono text-slate-500 uppercase block">Degree</span>
+                            <span class="text-sm font-bold text-slate-900">B.Tech AI &amp; Data Science</span>
+                        </div>
+                        <div>
+                            <span class="text-xs font-mono text-slate-500 uppercase block">Academic Score</span>
+                            <span class="text-sm font-bold text-slate-900">7.53 / 10 CGPA (2026)</span>
+                        </div>
+                        <div>
+                            <span class="text-xs font-mono text-slate-500 uppercase block">Backend Stack</span>
+                            <span class="text-sm font-bold text-blue-700">Java, Spring, Hibernate, SQL</span>
+                        </div>
+                        <div>
+                            <span class="text-xs font-mono text-slate-500 uppercase block">AI &amp; Vision Stack</span>
+                            <span class="text-sm font-bold text-emerald-700">Python, OpenCV, CNN, DL</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Skills Matrix -->
+        <section id="skills" class="py-16 sm:py-20 border-b border-slate-200 bg-white">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                    <div>
+                        <span class="text-xs font-mono font-bold uppercase tracking-wider text-blue-700">Capabilities Matrix</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Technical Skills &amp; Core Competencies</h2>
+                    </div>
+
+                    <!-- Filter Buttons -->
+                    <div class="no-print flex flex-wrap gap-2" id="skill-tabs">
+                        <button data-category="all" class="skill-tab active px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-900 text-white transition-colors">
+                            All Domains
+                        </button>
+                        <button data-category="backend" class="skill-tab px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">
+                            Backend &amp; Java
+                        </button>
+                        <button data-category="ai" class="skill-tab px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">
+                            AI &amp; Data Science
+                        </button>
+                        <button data-category="tools" class="skill-tab px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">
+                            Database &amp; Tools
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="skill-cards-container">
+                    <!-- Backend & Full Stack -->
+                    <div class="skill-box rounded-xl border border-slate-200 bg-slate-50/70 p-6" data-groups="backend">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="w-10 h-10 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center">
+                                <i class="fa-brands fa-java text-xl"></i>
+                            </span>
+                            <div>
+                                <h3 class="text-base font-bold text-slate-900">Backend &amp; Full Stack Java</h3>
+                                <p class="text-xs text-slate-500">Enterprise Web Services &amp; ORM Persistence</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-800 text-xs font-semibold shadow-2xs">Java</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-blue-50 border border-blue-200 text-blue-800 text-xs font-semibold">Spring Framework</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-blue-50 border border-blue-200 text-blue-800 text-xs font-semibold">RESTful APIs (Spring)</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-blue-50 border border-blue-200 text-blue-800 text-xs font-semibold">Hibernate ORM (Advanced)</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 text-xs font-medium">Spring JDBC</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 text-xs font-medium">HTML5</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 text-xs font-medium">CSS3</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 text-xs font-medium">JavaScript</span>
+                        </div>
+                    </div>
+
+                    <!-- AI & Computer Vision -->
+                    <div class="skill-box rounded-xl border border-slate-200 bg-slate-50/70 p-6" data-groups="ai">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                                <i class="fa-solid fa-eye text-lg"></i>
+                            </span>
+                            <div>
+                                <h3 class="text-base font-bold text-slate-900">AI, Machine Learning &amp; Computer Vision</h3>
+                                <p class="text-xs text-slate-500">Real-Time Video Analytics &amp; Deep Learning</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-800 text-xs font-semibold shadow-2xs">Python</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">Deep Learning</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">Convolutional Neural Networks (CNN)</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">OpenCV</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 text-xs font-medium">TensorFlow</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 text-xs font-medium">NumPy</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 text-xs font-medium">Pandas</span>
+                        </div>
+                    </div>
+
+                    <!-- Database & Developer Tools -->
+                    <div class="skill-box rounded-xl border border-slate-200 bg-slate-50/70 p-6" data-groups="backend tools">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="w-10 h-10 rounded-lg bg-slate-200 text-slate-800 flex items-center justify-center">
+                                <i class="fa-solid fa-database text-lg"></i>
+                            </span>
+                            <div>
+                                <h3 class="text-base font-bold text-slate-900">Database &amp; Developer Workflow</h3>
+                                <p class="text-xs text-slate-500">Relational Schema Design, Version Control &amp; Reporting</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-800 text-xs font-semibold">MySQL</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-800 text-xs font-semibold">Git &amp; GitHub</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 text-xs font-medium">MS Excel</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 text-xs font-medium">PowerPoint</span>
+                        </div>
+                    </div>
+
+                    <!-- Core Competencies -->
+                    <div class="skill-box rounded-xl border border-slate-200 bg-slate-50/70 p-6" data-groups="tools">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="w-10 h-10 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center">
+                                <i class="fa-solid fa-compass-drafting text-lg"></i>
+                            </span>
+                            <div>
+                                <h3 class="text-base font-bold text-slate-900">Engineering &amp; Core Competencies</h3>
+                                <p class="text-xs text-slate-500">Professional Execution &amp; Team Collaboration</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-800 text-xs font-medium">Analytical Thinking</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-800 text-xs font-medium">Problem Solving</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-800 text-xs font-medium">System Design</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-800 text-xs font-medium">Cross-Functional Communication</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-800 text-xs font-medium">Leadership</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Engineering Projects -->
+        <section id="projects" class="py-16 sm:py-20 border-b border-slate-200 bg-slate-50">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+                    <div>
+                        <span class="text-xs font-mono font-bold uppercase tracking-wider text-blue-700">Engineering Portfolio</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Featured Projects</h2>
+                        <p class="text-sm text-slate-600 mt-1">Inspect architectural workflows, API specifications, and source repositories.</p>
+                    </div>
+                    <a href="https://github.com/sanjay-h-ai-ds" target="_blank" rel="noopener noreferrer" class="no-print inline-flex items-center gap-2 text-sm font-semibold text-blue-700 hover:text-blue-800">
+                        View All Repositories on GitHub
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-7">
+                    <!-- Project 1: Safe Sight -->
+                    <article class="bg-white rounded-2xl border border-slate-200 shadow-xs hover:shadow-md transition-shadow p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="px-2.5 py-1 rounded-md bg-blue-50 border border-blue-200 text-blue-800 font-mono text-[11px] font-bold">
+                                    FINAL YEAR CAPSTONE
+                                </span>
+                                <span class="text-xs font-mono text-slate-400">Computer Vision</span>
+                            </div>
+
+                            <h3 class="text-xl font-bold text-slate-900 leading-snug">
+                                Safe Sight — Real-Time AI Violence Detection System
+                            </h3>
+
+                            <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                                Computer vision surveillance pipeline engineered to detect violent activities from live or recorded CCTV video streams and trigger automated alerts upon suspicious behavior.
+                            </p>
+
+                            <ul class="mt-4 space-y-2 text-xs text-slate-700">
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-check text-emerald-600 mt-0.5 shrink-0"></i>
+                                    <span>Real-time video frame extraction, resizing, and normalization using <strong>Python &amp; OpenCV</strong>.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-check text-emerald-600 mt-0.5 shrink-0"></i>
+                                    <span><strong>Convolutional Neural Network (CNN)</strong> trained on labeled video datasets for activity classification.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-check text-emerald-600 mt-0.5 shrink-0"></i>
+                                    <span>Automated threshold-based incident alerting for rapid response.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-slate-100">
+                            <div class="flex flex-wrap gap-1.5 mb-4">
+                                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px]">Python</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px]">OpenCV</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px]">CNN</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px]">Deep Learning</span>
+                            </div>
+
+                            <div class="no-print flex items-center gap-2">
+                                <button id="open-arch-modal" class="flex-1 px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-blue-700 text-white text-xs font-semibold transition-colors flex items-center justify-center gap-1.5">
+                                    <i class="fa-solid fa-diagram-project"></i>
+                                    View System Architecture
+                                </button>
+                                <a href="https://github.com/sanjay-h-ai-ds" target="_blank" rel="noopener noreferrer" aria-label="Safe Sight on GitHub" class="px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-semibold transition-colors" title="GitHub Profile">
+                                    <i class="fa-brands fa-github"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 2: Enterprise RESTful API & Persistence Service -->
+                    <article class="bg-white rounded-2xl border border-slate-200 shadow-xs hover:shadow-md transition-shadow p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="px-2.5 py-1 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-800 font-mono text-[11px] font-bold">
+                                    JAVA BACKEND
+                                </span>
+                                <span class="text-xs font-mono text-slate-400">Spring &amp; Hibernate</span>
+                            </div>
+
+                            <h3 class="text-xl font-bold text-slate-900 leading-snug">
+                                Enterprise RESTful API &amp; Persistence Service
+                            </h3>
+
+                            <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                                Modular Java backend service demonstrating clean layered architecture, RESTful resource design with Spring, and transactional ORM persistence backed by MySQL.
+                            </p>
+
+                            <ul class="mt-4 space-y-2 text-xs text-slate-700">
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-check text-emerald-600 mt-0.5 shrink-0"></i>
+                                    <span>Layered Controller–Service–Repository design with clean DTO &amp; validation patterns.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-check text-emerald-600 mt-0.5 shrink-0"></i>
+                                    <span>Object-relational mapping, entity lifecycle management, and HQL queries via <strong>Advanced Hibernate</strong>.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-check text-emerald-600 mt-0.5 shrink-0"></i>
+                                    <span>Normalized relational database schema and ACID transactions with <strong>MySQL</strong>.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-slate-100">
+                            <div class="flex flex-wrap gap-1.5 mb-4">
+                                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px]">Java</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px]">Spring</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px]">REST APIs</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px]">Hibernate</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px]">MySQL</span>
+                            </div>
+
+                            <div class="no-print flex items-center gap-2">
+                                <button id="open-api-modal" class="flex-1 px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors flex items-center justify-center gap-1.5">
+                                    <i class="fa-solid fa-code"></i>
+                                    View API Endpoints
+                                </button>
+                                <a href="https://github.com/sanjay-h-ai-ds" target="_blank" rel="noopener noreferrer" aria-label="Java Backend on GitHub" class="px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-semibold transition-colors" title="GitHub Profile">
+                                    <i class="fa-brands fa-github"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 3: Smart Factory Analytics -->
+                    <article class="bg-white rounded-2xl border border-slate-200 shadow-xs hover:shadow-md transition-shadow p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200 text-slate-700 font-mono text-[11px] font-bold">
+                                    DATA ANALYTICS
+                                </span>
+                                <span class="text-xs font-mono text-slate-400">smart_factory</span>
+                            </div>
+
+                            <h3 class="text-xl font-bold text-slate-900 leading-snug">
+                                Smart Factory Analytics &amp; Predictive Monitoring
+                            </h3>
+
+                            <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                                Data-driven Python solution exploring industrial workflow optimization, operational telemetry analysis, and predictive equipment monitoring.
+                            </p>
+
+                            <ul class="mt-4 space-y-2 text-xs text-slate-700">
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-check text-emerald-600 mt-0.5 shrink-0"></i>
+                                    <span>Structured ingestion and feature engineering on operational factory sensor logs.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-check text-emerald-600 mt-0.5 shrink-0"></i>
+                                    <span>Anomaly pattern detection to support preventive maintenance and minimize downtime.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-check text-emerald-600 mt-0.5 shrink-0"></i>
+                                    <span>Public repository hosted and version-controlled on GitHub.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-slate-100">
+                            <div class="flex flex-wrap gap-1.5 mb-4">
+                                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px]">Python</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px]">NumPy</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px]">Pandas</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px]">Machine Learning</span>
+                            </div>
+
+                            <div class="no-print">
+                                <a href="https://github.com/sanjay-h-ai-ds/smart_factory" target="_blank" rel="noopener noreferrer" class="w-full px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-900 text-slate-800 hover:text-white border border-slate-300 text-xs font-semibold transition-colors flex items-center justify-center gap-2">
+                                    <i class="fa-brands fa-github"></i>
+                                    Open smart_factory Repository
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Verified Certifications -->
+        <section id="certifications" class="py-16 sm:py-20 border-b border-slate-200 bg-white">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-10">
+                    <span class="text-xs font-mono font-bold uppercase tracking-wider text-blue-700">Credentials &amp; Training</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Verified Certifications</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Cert 1 -->
+                    <div class="rounded-xl border border-slate-200 border-l-4 border-l-blue-700 bg-slate-50/50 p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between text-xs mb-2">
+                                <span class="font-mono font-bold text-blue-700">Infosys Springboard</span>
+                                <span class="text-slate-500 font-mono">Nov 7, 2025</span>
+                            </div>
+                            <h3 class="text-base font-bold text-slate-900">REST APIs using Spring</h3>
+                            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                                Designing, exposing, and testing RESTful web services using the Spring Framework.
+                            </p>
+                        </div>
+                        <a href="https://verify.onwingspan.com" target="_blank" rel="noopener noreferrer" class="mt-4 pt-3 border-t border-slate-200 inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 hover:text-blue-900">
+                            <i class="fa-solid fa-circle-check text-emerald-600"></i>
+                            Verify at verify.onwingspan.com
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
+
+                    <!-- Cert 2 -->
+                    <div class="rounded-xl border border-slate-200 border-l-4 border-l-emerald-600 bg-slate-50/50 p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between text-xs mb-2">
+                                <span class="font-mono font-bold text-emerald-700">Infosys Springboard</span>
+                                <span class="text-slate-500 font-mono">Nov 7, 2025</span>
+                            </div>
+                            <h3 class="text-base font-bold text-slate-900">Hibernate Framework - Advanced</h3>
+                            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                                Advanced ORM entity mappings, HQL, caching, and transactional database persistence in Java.
+                            </p>
+                        </div>
+                        <a href="https://verify.onwingspan.com" target="_blank" rel="noopener noreferrer" class="mt-4 pt-3 border-t border-slate-200 inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 hover:text-emerald-900">
+                            <i class="fa-solid fa-circle-check text-emerald-600"></i>
+                            Verify at verify.onwingspan.com
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
+
+                    <!-- Cert 3 -->
+                    <div class="rounded-xl border border-slate-200 bg-slate-50/50 p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between text-xs mb-2">
+                                <span class="font-mono font-bold text-slate-700">HCL Technologies</span>
+                                <span class="text-emerald-700 font-semibold text-xs">Completed</span>
+                            </div>
+                            <h3 class="text-base font-bold text-slate-900">Experience-Based Project Learning</h3>
+                            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                                Practical software lifecycle execution and industry-aligned problem solving.
+                            </p>
+                        </div>
+                        <span class="mt-4 pt-3 border-t border-slate-200 text-xs font-mono text-slate-500">
+                            Issued by HCL Technologies
+                        </span>
+                    </div>
+
+                    <!-- Cert 4 -->
+                    <div class="rounded-xl border border-slate-200 bg-slate-50/50 p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between text-xs mb-2">
+                                <span class="font-mono font-bold text-slate-700">Cambridge Assessment English</span>
+                            </div>
+                            <h3 class="text-base font-bold text-slate-900">English Language Communication</h3>
+                            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                                Certified professional communication, technical documentation, and presentation proficiency.
+                            </p>
+                        </div>
+                        <span class="mt-4 pt-3 border-t border-slate-200 text-xs font-mono text-slate-500">
+                            Cambridge Assessment English
+                        </span>
+                    </div>
+
+                    <!-- Cert 5 -->
+                    <div class="rounded-xl border border-slate-200 bg-slate-50/50 p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between text-xs mb-2">
+                                <span class="font-mono font-bold text-slate-700">Microsoft</span>
+                            </div>
+                            <h3 class="text-base font-bold text-slate-900">Microsoft Office Essentials</h3>
+                            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                                Structured spreadsheet analysis and executive reporting with MS Excel and PowerPoint.
+                            </p>
+                        </div>
+                        <span class="mt-4 pt-3 border-t border-slate-200 text-xs font-mono text-slate-500">
+                            Issued by Microsoft
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Timeline -->
+        <section id="education" class="py-16 sm:py-20 border-b border-slate-200 bg-slate-50">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-10">
+                    <span class="text-xs font-mono font-bold uppercase tracking-wider text-blue-700">Academic Record</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Education</h2>
+                </div>
+
+                <div class="space-y-5">
+                    <!-- B.Tech -->
+                    <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-2xs">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-800 border border-blue-200 font-mono text-xs font-bold">
+                                2022 – May 2026
+                            </span>
+                            <span class="px-3 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-mono text-xs font-bold">
+                                CGPA: 7.53 / 10
+                            </span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mt-3">
+                            Bachelor of Technology (B.Tech) — Artificial Intelligence &amp; Data Science
+                        </h3>
+                        <p class="text-sm font-medium text-slate-700 mt-0.5">Tagore Engineering College</p>
+                        <p class="text-xs text-slate-500 mt-2">
+                            Relevant Coursework: Machine Learning, Deep Learning, Computer Vision, Data Structures &amp; Algorithms, Database Management Systems (DBMS).
+                        </p>
+                    </div>
+
+                    <!-- 12th Grade -->
+                    <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h3 class="text-base font-bold text-slate-900">Higher Secondary (12th Grade — Computer Science with Mathematics)</h3>
+                            <p class="text-sm text-slate-600 mt-0.5">Victoria Matriculation &amp; Higher Secondary School</p>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <span class="px-2.5 py-1 rounded bg-slate-100 text-slate-700 font-mono text-xs font-semibold">2022</span>
+                            <span class="px-2.5 py-1 rounded bg-slate-900 text-white font-mono text-xs font-bold">64.5%</span>
+                        </div>
+                    </div>
+
+                    <!-- 10th Grade -->
+                    <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h3 class="text-base font-bold text-slate-900">SSLC (10th Grade)</h3>
+                            <p class="text-sm text-slate-600 mt-0.5">Mahatma Gandhi Matriculation School, Kanchipuram</p>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <span class="px-2.5 py-1 rounded bg-slate-100 text-slate-700 font-mono text-xs font-semibold">2020</span>
+                            <span class="px-2.5 py-1 rounded bg-slate-900 text-white font-mono text-xs font-bold">59%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recruiter Contact Section -->
+        <section id="contact" class="py-16 sm:py-20 bg-white">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-slate-900 rounded-2xl p-6 sm:p-10 text-white shadow-lg">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                        <div>
+                            <span class="text-xs font-mono font-bold uppercase tracking-wider text-blue-400">Hiring &amp; Opportunities</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold mt-1">Connect with Sanjay H</h2>
+                            <p class="text-slate-300 text-sm leading-relaxed mt-3">
+                                Available for immediate joining in <strong class="text-white">Full Stack Java Developer</strong>, <strong class="text-white">Backend Engineer</strong>, or <strong class="text-white">AI / Software Engineer</strong> roles across Chennai, Bengaluru, and hybrid/remote teams.
+                            </p>
+
+                            <div class="space-y-3 mt-6 text-sm">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-8 h-8 rounded-lg bg-slate-800 text-blue-400 flex items-center justify-center shrink-0">
+                                        <i class="fa-regular fa-envelope"></i>
+                                    </span>
+                                    <a href="mailto:sanjay.santhosh2k05@gmail.com" class="text-slate-200 hover:text-white font-medium break-all">
+                                        sanjay.santhosh2k05@gmail.com
+                                    </a>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="w-8 h-8 rounded-lg bg-slate-800 text-emerald-400 flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-phone"></i>
+                                    </span>
+                                    <a href="tel:+919500196661" class="text-slate-200 hover:text-white font-medium">
+                                        +91 9500196661
+                                    </a>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 flex items-center justify-center shrink-0">
+                                        <i class="fa-brands fa-github"></i>
+                                    </span>
+                                    <a href="https://github.com/sanjay-h-ai-ds" target="_blank" rel="noopener noreferrer" class="text-slate-200 hover:text-white font-medium">
+                                        github.com/sanjay-h-ai-ds
+                                    </a>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="w-8 h-8 rounded-lg bg-slate-800 text-blue-400 flex items-center justify-center shrink-0">
+                                        <i class="fa-brands fa-linkedin-in"></i>
+                                    </span>
+                                    <a href="https://www.linkedin.com/in/sanjay-h-0b27a327a" target="_blank" rel="noopener noreferrer" class="text-slate-200 hover:text-white font-medium">
+                                        linkedin.com/in/sanjay-h-0b27a327a
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-6 space-y-4">
+                            <h3 class="text-base font-bold text-white">One-Click Recruiter Actions</h3>
+                            <p class="text-xs text-slate-300">Reach out directly via email or inspect the printable one-page summary.</p>
+
+                            <a href="mailto:sanjay.santhosh2k05@gmail.com?subject=Interview%20Opportunity%20%E2%80%94%20Sanjay%20H" class="w-full px-4 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold transition-colors flex items-center justify-center gap-2">
+                                <i class="fa-regular fa-paper-plane"></i>
+                                Compose Email to Sanjay
+                            </a>
+
+                            <button id="footer-copy-email" class="w-full px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-950 text-slate-200 border border-slate-700 text-sm font-semibold transition-colors flex items-center justify-center gap-2">
+                                <i class="fa-regular fa-copy"></i>
+                                Copy Email Address
+                            </button>
+
+                            <button id="footer-resume-btn" class="w-full px-4 py-3 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 text-sm font-semibold transition-colors flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-print"></i>
+                                Open Printable Summary
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-50 border-t border-slate-200 py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <p>&copy; 2026 <strong class="text-slate-800">Sanjay H</strong>. Full Stack Java &amp; AI/Data Science Portfolio.</p>
+            <div class="flex items-center gap-5 font-medium">
+                <a href="https://github.com/sanjay-h-ai-ds" target="_blank" rel="noopener noreferrer" class="hover:text-slate-900">GitHub</a>
+                <a href="https://www.linkedin.com/in/sanjay-h-0b27a327a" target="_blank" rel="noopener noreferrer" class="hover:text-blue-700">LinkedIn</a>
+                <a href="#summary" class="hover:text-slate-900">Top &uarr;</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal 1: Safe Sight System Architecture -->
+    <div id="arch-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/70 backdrop-blur-xs">
+        <div class="bg-white rounded-2xl border border-slate-200 max-w-3xl w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <button id="close-arch-modal" aria-label="Close Architecture Modal" class="absolute top-5 right-5 w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <span class="text-xs font-mono font-bold uppercase text-blue-700">System Architecture</span>
+            <h3 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">Safe Sight — 4-Stage Computer Vision Pipeline</h3>
+            <p class="text-sm text-slate-600 mt-1 mb-6">End-to-end real-time inference workflow from video stream ingestion to automated security alerting.</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 mb-6">
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                    <span class="text-[11px] font-mono font-bold text-blue-700">STAGE 01</span>
+                    <h4 class="text-sm font-bold text-slate-900 mt-1">Video Ingestion</h4>
+                    <p class="text-xs text-slate-600 mt-1.5">Captures live camera feed or recorded CCTV video streams via OpenCV VideoCapture.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                    <span class="text-[11px] font-mono font-bold text-blue-700">STAGE 02</span>
+                    <h4 class="text-sm font-bold text-slate-900 mt-1">Frame Preprocessing</h4>
+                    <p class="text-xs text-slate-600 mt-1.5">Extracts frames, resizes spatial dimensions, converts color spaces, and normalizes tensors.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                    <span class="text-[11px] font-mono font-bold text-blue-700">STAGE 03</span>
+                    <h4 class="text-sm font-bold text-slate-900 mt-1">CNN Inference</h4>
+                    <p class="text-xs text-slate-600 mt-1.5">Convolutional Neural Network classifies frames into violent vs. non-violent activity classes.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+                    <span class="text-[11px] font-mono font-bold text-emerald-700">STAGE 04</span>
+                    <h4 class="text-sm font-bold text-slate-900 mt-1">Real-Time Alerting</h4>
+                    <p class="text-xs text-slate-700 mt-1.5">Triggers instant security alert and flags incident timestamps when confidence exceeds threshold.</p>
+                </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900 text-slate-200 text-xs space-y-1.5 font-mono">
+                <p class="text-blue-400 font-semibold">// Key Implementation Highlights</p>
+                <p>• Frame sampling buffer maintains real-time FPS without memory bottlenecks.</p>
+                <p>• Labeled surveillance dataset augmentation improves generalization across lighting conditions.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2: Enterprise REST API Endpoints -->
+    <div id="api-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/70 backdrop-blur-xs">
+        <div class="bg-white rounded-2xl border border-slate-200 max-w-3xl w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <button id="close-api-modal" aria-label="Close API Modal" class="absolute top-5 right-5 w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <span class="text-xs font-mono font-bold uppercase text-emerald-700">Backend Specification</span>
+            <h3 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">Enterprise RESTful API &amp; Hibernate ORM</h3>
+            <p class="text-sm text-slate-600 mt-1 mb-5">Layered Java backend design separating REST controllers, business services, DTO validation, and Hibernate persistence.</p>
+
+            <div class="overflow-x-auto border border-slate-200 rounded-xl mb-5">
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                        <tr class="bg-slate-900 text-white font-mono">
+                            <th class="py-2.5 px-3.5">Method</th>
+                            <th class="py-2.5 px-3.5">Endpoint URI</th>
+                            <th class="py-2.5 px-3.5">Layer / Action</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 font-mono">
+                        <tr>
+                            <td class="py-2.5 px-3.5 font-bold text-emerald-700">GET</td>
+                            <td class="py-2.5 px-3.5 text-slate-800">/api/v1/resources</td>
+                            <td class="py-2.5 px-3.5 font-sans text-slate-600">Fetch paginated records via Hibernate HQL / Criteria</td>
+                        </tr>
+                        <tr class="bg-slate-50">
+                            <td class="py-2.5 px-3.5 font-bold text-emerald-700">GET</td>
+                            <td class="py-2.5 px-3.5 text-slate-800">/api/v1/resources/{id}</td>
+                            <td class="py-2.5 px-3.5 font-sans text-slate-600">Retrieve single entity by primary key with 404 handler</td>
+                        </tr>
+                        <tr>
+                            <td class="py-2.5 px-3.5 font-bold text-blue-700">POST</td>
+                            <td class="py-2.5 px-3.5 text-slate-800">/api/v1/resources</td>
+                            <td class="py-2.5 px-3.5 font-sans text-slate-600">Validate request DTO and persist entity to MySQL</td>
+                        </tr>
+                        <tr class="bg-slate-50">
+                            <td class="py-2.5 px-3.5 font-bold text-amber-700">PUT</td>
+                            <td class="py-2.5 px-3.5 text-slate-800">/api/v1/resources/{id}</td>
+                            <td class="py-2.5 px-3.5 font-sans text-slate-600">Transactional entity update with dirty-checking</td>
+                        </tr>
+                        <tr>
+                            <td class="py-2.5 px-3.5 font-bold text-rose-700">DELETE</td>
+                            <td class="py-2.5 px-3.5 text-slate-800">/api/v1/resources/{id}</td>
+                            <td class="py-2.5 px-3.5 font-sans text-slate-600">Remove record with cascading integrity checks</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700">
+                <strong>Architecture Flow:</strong> <span class="font-mono">HTTP Request &rarr; @RestController &rarr; Service (@Transactional) &rarr; Hibernate SessionFactory / DAO &rarr; MySQL</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3: Printable / Quick Resume Summary -->
+    <div id="resume-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/70 backdrop-blur-xs">
+        <div class="bg-white rounded-2xl border border-slate-200 max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <button id="close-resume-modal" aria-label="Close Resume Modal" class="no-print absolute top-5 right-5 w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="border-b-2 border-slate-900 pb-4 mb-4">
+                <h3 class="text-2xl font-extrabold text-slate-900">SANJAY H</h3>
+                <p class="text-sm font-semibold text-blue-700">Full Stack Java Developer | AI &amp; Data Science Graduate</p>
+                <p class="text-xs text-slate-600 mt-1">
+                    Kanchipuram / Chennai, Tamil Nadu &bull; +91 9500196661 &bull; sanjay.santhosh2k05@gmail.com<br>
+                    GitHub: github.com/sanjay-h-ai-ds &bull; LinkedIn: linkedin.com/in/sanjay-h-0b27a327a
+                </p>
+            </div>
+
+            <div class="space-y-4 text-xs text-slate-700">
+                <div>
+                    <h4 class="font-mono font-bold uppercase text-slate-900 border-b border-slate-200 pb-1 mb-1.5">Technical Summary</h4>
+                    <p><strong class="text-slate-900">Backend &amp; Java:</strong> Java, Spring Framework, RESTful APIs (Spring), Hibernate ORM (Advanced), Spring JDBC, MySQL, HTML5, CSS3, JavaScript</p>
+                    <p class="mt-1"><strong class="text-slate-900">AI &amp; Computer Vision:</strong> Python, Deep Learning, Convolutional Neural Networks (CNN), OpenCV, TensorFlow, NumPy, Pandas</p>
+                </div>
+
+                <div>
+                    <h4 class="font-mono font-bold uppercase text-slate-900 border-b border-slate-200 pb-1 mb-1.5">Key Projects</h4>
+                    <p><strong class="text-slate-900">Safe Sight — Real-Time AI Violence Detection System:</strong> Python, OpenCV, CNN, Deep Learning surveillance pipeline with real-time frame extraction and alert triggering.</p>
+                    <p class="mt-1"><strong class="text-slate-900">Enterprise RESTful API &amp; Persistence Service:</strong> Layered Java backend with Spring REST endpoints, Advanced Hibernate ORM, and MySQL.</p>
+                </div>
+
+                <div>
+                    <h4 class="font-mono font-bold uppercase text-slate-900 border-b border-slate-200 pb-1 mb-1.5">Verified Certifications</h4>
+                    <ul class="list-disc list-inside space-y-0.5">
+                        <li>REST APIs using Spring — Infosys Springboard (Nov 7, 2025)</li>
+                        <li>Hibernate Framework - Advanced — Infosys Springboard (Nov 7, 2025)</li>
+                        <li>Experience-Based Project Learning — HCL Technologies</li>
+                        <li>English Language Communication — Cambridge Assessment English</li>
+                        <li>Microsoft Office Essentials — Microsoft</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-mono font-bold uppercase text-slate-900 border-b border-slate-200 pb-1 mb-1.5">Education</h4>
+                    <p><strong class="text-slate-900">B.Tech — Artificial Intelligence &amp; Data Science</strong>, Tagore Engineering College (2022 – May 2026) | <strong>CGPA: 7.53/10</strong></p>
+                    <p class="mt-0.5">Higher Secondary (12th), Victoria Matriculation &amp; Higher Secondary School (2022) — 64.5% | SSLC (10th), Mahatma Gandhi Matriculation School (2020) — 59%</p>
+                </div>
+            </div>
+
+            <div class="no-print mt-6 pt-4 border-t border-slate-200 flex justify-end gap-3">
+                <button onclick="window.print()" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-blue-700 text-white text-xs font-semibold flex items-center gap-2 transition-colors">
+                    <i class="fa-solid fa-print"></i>
+                    Print / Save as PDF
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu
+            const menuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('mobile-menu-icon');
+
+            menuBtn.addEventListener('click', () => {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                mobileMenu.classList.toggle('hidden', !isHidden);
+                menuIcon.classList.toggle('fa-bars', !isHidden);
+                menuIcon.classList.toggle('fa-xmark', isHidden);
+            });
+
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    menuIcon.classList.add('fa-bars');
+                    menuIcon.classList.remove('fa-xmark');
+                });
+            });
+
+            // Skill Filter Tabs
+            const tabs = document.querySelectorAll('.skill-tab');
+            const boxes = document.querySelectorAll('.skill-box');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(t => {
+                        t.classList.remove('bg-slate-900', 'text-white');
+                        t.classList.add('bg-slate-100', 'text-slate-700');
+                    });
+                    tab.classList.remove('bg-slate-100', 'text-slate-700');
+                    tab.classList.add('bg-slate-900', 'text-white');
+
+                    const selected = tab.getAttribute('data-category');
+                    boxes.forEach(box => {
+                        const groups = box.getAttribute('data-groups').split(' ');
+                        box.classList.toggle('hidden', selected !== 'all' && !groups.includes(selected));
+                    });
+                });
+            });
+
+            // Toast Notification
+            const toast = document.getElementById('toast');
+            const toastTitle = document.getElementById('toast-title');
+            const toastMsg = document.getElementById('toast-msg');
+            let timer;
+
+            function notify(title, msg) {
+                toastTitle.textContent = title;
+                toastMsg.textContent = msg;
+                toast.classList.remove('translate-y-24', 'opacity-0');
+                toast.classList.add('translate-y-0', 'opacity-100');
+                clearTimeout(timer);
+                timer = setTimeout(() => {
+                    toast.classList.remove('translate-y-0', 'opacity-100');
+                    toast.classList.add('translate-y-24', 'opacity-0');
+                }, 3000);
+            }
+
+            // Copy Email
+            function copyEmail() {
+                const email = 'sanjay.santhosh2k05@gmail.com';
+                const input = document.createElement('input');
+                input.value = email;
+                document.body.appendChild(input);
+                input.select();
+                try {
+                    document.execCommand('copy');
+                    notify('Email Copied', 'sanjay.santhosh2k05@gmail.com');
+                } catch (e) {
+                    notify('Email Address', email);
+                }
+                document.body.removeChild(input);
+            }
+
+            document.getElementById('hero-copy-email').addEventListener('click', copyEmail);
+            document.getElementById('footer-copy-email').addEventListener('click', copyEmail);
+
+            // Modals
+            function bindModal(openIds, closeId, modalId) {
+                const modal = document.getElementById(modalId);
+                const closeBtn = document.getElementById(closeId);
+                openIds.forEach(id => {
+                    const btn = document.getElementById(id);
+                    if (btn) {
+                        btn.addEventListener('click', () => {
+                            modal.classList.remove('hidden');
+                            modal.classList.add('flex');
+                        });
+                    }
+                });
+                if (closeBtn) {
+                    closeBtn.addEventListener('click', () => {
+                        modal.classList.add('hidden');
+                        modal.classList.remove('flex');
+                    });
+                }
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        modal.classList.add('hidden');
+                        modal.classList.remove('flex');
+                    }
+                });
+            }
+
+            bindModal(['open-arch-modal'], 'close-arch-modal', 'arch-modal');
+            bindModal(['open-api-modal'], 'close-api-modal', 'api-modal');
+            bindModal(['open-resume-modal', 'footer-resume-btn'], 'close-resume-modal', 'resume-modal');
+        });
+    </script>
+</body>
+</html>
